@@ -17,3 +17,15 @@
 - coupon_rate is a fraction between 0 and 1. Zero-coupon bonds must omit it.
 - Settlement must be before maturity; maximum term is 36600 days. These bounds are engineering choices, not challenge requirements.
 - Unknown fields, duplicate JSON keys and duplicate bond ids are rejected.
+
+## ASSUMPTION-16: Cash flows and accrual (v1)
+- Coupon amount = face * annual_rate * actual_days_in_period / 365 (ACT/365F), so coupons can differ slightly between periods.
+- Accrued interest = face * annual_rate * actual_days_since_previous_coupon / 365.
+- Settlement on a coupon date: accrued interest is 0 and that day's payment is excluded.
+- Discounting: (1 + y/f) ^ (f * days_from_settlement / 365).
+- Coupon rate equal to yield does NOT necessarily give a clean price of exactly par under this model.
+- Calculations use a 50-digit Decimal context. Final output rounding is not yet defined.
+
+## ASSUMPTION-17: Schedule regularity
+- The input has no issue date or first coupon date, so irregular first or last periods cannot be identified.
+- The engine assumes a regular schedule anchored on maturity. Stub periods are NOT detected or rejected.
