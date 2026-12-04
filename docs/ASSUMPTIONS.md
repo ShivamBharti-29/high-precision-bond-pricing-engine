@@ -35,3 +35,10 @@
 - Yield is solved by bisection (200 fixed iterations) on [-frequency + 1e-9, 10]. Prices outside that range are rejected.
 - Durations are in ACT/365F years. Modified = Macaulay / (1 + y/f).
 - Convexity = sum(PV * t * (t + 1/f)) / (1 + y/f)^2 / dirty price. It is a second derivative in yield, not scaled by 1/100.
+
+## ASSUMPTION-19: Output and CLI (v1)
+- Output rounding (half-even) is applied only at the end: prices and risk 6 decimals, yield 8 decimals. Values are JSON strings.
+- Clean-price quotes are solved to a yield, then re-priced; yield quotes are priced directly.
+- Output is deterministic: sorted keys, UTF-8, LF line endings, no timestamps.
+- Any invalid input aborts the whole run with exit code 2 and no output file (fail-fast).
+- Settlement dates in the sample data are fixed; the engine never reads the wall clock.

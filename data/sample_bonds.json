@@ -1,0 +1,19 @@
+{
+  "bonds": [
+    {"id": "FIX-5Y-CLEAN", "type": "fixed", "face_value": "100", "coupon_rate": "0.05",
+     "frequency": 2, "maturity": "2031-06-15", "settlement": "2026-12-04",
+     "day_count": "ACT/365F", "quote": {"clean_price": "98.5"}},
+    {"id": "FIX-10Y-YIELD", "type": "fixed", "face_value": "100", "coupon_rate": "0.0725",
+     "frequency": 2, "maturity": "2036-03-31", "settlement": "2026-12-04",
+     "day_count": "ACT/365F", "quote": {"yield": "0.0715"}},
+    {"id": "ZERO-3Y", "type": "zero", "face_value": "1000",
+     "frequency": 1, "maturity": "2029-12-04", "settlement": "2026-12-04",
+     "day_count": "ACT/365F", "quote": {"yield": "0.065"}},
+    {"id": "QTR-2Y-CLEAN", "type": "fixed", "face_value": "100", "coupon_rate": "0.06",
+     "frequency": 4, "maturity": "2028-09-30", "settlement": "2026-12-04",
+     "day_count": "ACT/365F", "quote": {"clean_price": "101.25"}},
+    {"id": "MONTHLY-1Y", "type": "fixed", "face_value": "100", "coupon_rate": "0.08",
+     "frequency": 12, "maturity": "2027-12-31", "settlement": "2026-12-04",
+     "day_count": "ACT/365F", "quote": {"yield": "0.09"}}
+  ]
+}
