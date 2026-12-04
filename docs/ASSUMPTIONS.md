@@ -42,3 +42,8 @@
 - Output is deterministic: sorted keys, UTF-8, LF line endings, no timestamps.
 - Any invalid input aborts the whole run with exit code 2 and no output file (fail-fast).
 - Settlement dates in the sample data are fixed; the engine never reads the wall clock.
+
+## ASSUMPTION-20: Build reproducibility (v1)
+- The Docker base image is pinned by digest (python:3.12-slim@sha256:5b5fe805...15016). This digest is the multi-arch index digest, so it resolves to the right platform image on amd64 and arm64.
+- Python dependencies are installed from requirements.lock (exact versions).
+- apt and OS packages are not installed, so the base image is the only OS-level input.
