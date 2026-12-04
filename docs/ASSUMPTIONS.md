@@ -29,3 +29,9 @@
 ## ASSUMPTION-17: Schedule regularity
 - The input has no issue date or first coupon date, so irregular first or last periods cannot be identified.
 - The engine assumes a regular schedule anchored on maturity. Stub periods are NOT detected or rejected.
+
+## ASSUMPTION-18: Yield solver and risk (v1)
+- clean_price is quoted in the same units as face_value (face 100 means a price like 99.5).
+- Yield is solved by bisection (200 fixed iterations) on [-frequency + 1e-9, 10]. Prices outside that range are rejected.
+- Durations are in ACT/365F years. Modified = Macaulay / (1 + y/f).
+- Convexity = sum(PV * t * (t + 1/f)) / (1 + y/f)^2 / dirty price. It is a second derivative in yield, not scaled by 1/100.
