@@ -1,8 +1,12 @@
 **Submission Header:** Problem 1 - High-Precision Bond Pricing Engine
+
 **Candidate Name:** Shivam Kumar Bharti
+
 **Institution & Roll Identifier:** Vellore Institute of Technology, Andhra Pradesh (VIT-AP) | 23BCE7450
+
 **GitHub Repository Link:** https://github.com/ShivamBharti-29/high-precision-bond-pricing-engine
-**Target Commit Hash:** 019d7b8d343e17147cea0b222c7581ef751e2c29
+
+**Target Commit Hash:** 8001f3ce825cfbb345f36e28a8dc17dec0828928
 
 ## 1. Problem Definition
 
