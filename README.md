@@ -1,4 +1,4 @@
-# High-Precision Bond Pricing Engine
+﻿# High-Precision Bond Pricing Engine
 
 Deterministic bond pricing in Python 3.12 with `Decimal` arithmetic (50-digit calculation context).
 Given a bond term sheet and either a clean price or a yield, it returns yield, clean and dirty price,
@@ -53,7 +53,7 @@ Determinism: no wall-clock input, fixed rounding, pinned base image, pinned depe
 
 ## Verification
 
-- 258 tests (`pytest`, `hypothesis`): dates, schedules, cash flows, pricing, solver round-trips,
+- 450 tests (`pytest`, `hypothesis`): dates, schedules, cash flows, pricing, solver round-trips,
   solver boundaries, risk measures, elasticity, CLI and end-to-end.
 - Reference cases are in `docs/REFERENCE_CASES.md`.
 - Local and Docker outputs were compared by SHA256 and matched (baseline in `docs/AI_AUDIT_NOTES.md`).
