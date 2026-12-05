@@ -6,7 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/ShivamBharti-29/high-precision-bond-pricing-engine
 
-**Target Commit Hash:** 8001f3ce825cfbb345f36e28a8dc17dec0828928
+**Target Commit Hash:** bf9cfb3f6890f69978776a4faa14d63bfa71984e
 
 ## 1. Problem Definition
 
@@ -41,3 +41,4 @@ Decimal over float: roughly an order of magnitude slower, bought for exact repro
 AI assistance: GPT-6.2 Sol and GPT-6.1 Terra via Abacus.AI ChatLLM Teams assisted with drafting code, tests, and documentation. I ran and reviewed artifacts locally and in Docker. Full log: docs/AI_AUDIT_NOTES.md.
 
 Documented incidents: (1) AI-drafted yield round-trip tests used a 1e-3 recovery tolerance at the 10.0 yield cap; four failed. Diagnosis: six-decimal price rounding can imply a yield above the cap, which the solver correctly refuses, while deep-discount prices can amplify rounding into a roughly 0.0097 yield shift. I replaced the assertions with a price-quantum round-trip invariant and added a cap-boundary test; 450 tests passed. (2) pyproject.toml was missing from the commit, so fresh-clone installation failed. I committed it with versions pinned to the lockfile.
+
