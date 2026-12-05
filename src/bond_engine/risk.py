@@ -36,3 +36,14 @@ def risk_at_yield(bond: Bond, y: Decimal) -> RiskResult:
             modified_duration=macaulay / base,
             convexity=weighted_cx / (base * base) / dirty,
         )
+
+
+def yield_elasticity(modified_duration: Decimal, y: Decimal):
+    """Yield elasticity of price: (dP/P) / (dy/y) = -modified_duration * y.
+
+    Undefined (None) when the yield is exactly 0.
+    """
+    if y == 0:
+        return None
+    with localcontext(CALCULATION_CONTEXT):
+        return -modified_duration * y

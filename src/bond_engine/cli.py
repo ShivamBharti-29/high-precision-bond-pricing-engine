@@ -9,7 +9,7 @@ from .cashflows import CALCULATION_CONTEXT
 from .errors import BondEngineError
 from .models import CLEAN_PRICE, YIELD, Bond
 from .pricing import price_from_yield
-from .risk import risk_at_yield
+from .risk import risk_at_yield, yield_elasticity
 from .validation import parse_document, parse_json_text
 from .yield_solver import solve_yield
 
@@ -23,6 +23,11 @@ def _fmt(value: Decimal, places: Decimal) -> str:
         if q == 0:
             q = abs(q)  # avoid "-0.000000"
         return format(q, "f")
+
+
+def _elasticity_text(r, y):
+    e = yield_elasticity(r.modified_duration, y)
+    return None if e is None else _fmt(e, PRICE_PLACES)
 
 
 def price_bond(bond: Bond) -> dict:
@@ -39,6 +44,7 @@ def price_bond(bond: Bond) -> dict:
         "macaulay_duration": _fmt(r.macaulay_duration, PRICE_PLACES),
         "modified_duration": _fmt(r.modified_duration, PRICE_PLACES),
         "convexity": _fmt(r.convexity, PRICE_PLACES),
+        "yield_elasticity": _elasticity_text(r, y),
     }
 
 

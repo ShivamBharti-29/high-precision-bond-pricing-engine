@@ -55,3 +55,9 @@
 - Search range: lower bound -frequency + 1e-9, upper bound MAX_YIELD (10). A price outside that range raises "price is outside the solvable yield range".
 - Cash flows and year fractions are computed once per solve. The 50-digit calculation context is unchanged.
 - Boundary behavior is covered for zero-coupon bonds only (tests/test_solver_boundaries.py).
+
+## ASSUMPTION-21: "Price elasticity of demand" (v1)
+- The brief lists the phrase without a definition. It is read here as the yield elasticity of price: (dP/P) / (dy/y) = -modified_duration * yield.
+- This is an interpretation of an ambiguous requirement, not a confirmed one.
+- Reported as "yield_elasticity" (6 decimals, half-even). It is null when the yield is exactly 0, because the ratio is undefined there.
+- It is derived from the unrounded modified duration, and is checked against a finite-difference estimate in tests/test_elasticity.py.
