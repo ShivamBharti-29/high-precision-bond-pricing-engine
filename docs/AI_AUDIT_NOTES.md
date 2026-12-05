@@ -14,3 +14,10 @@
 - Local and Docker output hashes match: CF2835CC...0B63 (same as before the change).
 - Two AI-drafted test and patch commands failed and were corrected (the validator rejected the out-of-range yield; PowerShell 5.1 rejected Set-Content -NoNewline with -Encoding).
 - 10 boundary tests added. Fixed-coupon bonds at the bounds are not yet covered.
+
+## 2026-12-05: Yield elasticity (ASSUMPTION-21)
+- Code and tests drafted by an AI assistant via Abacus.AI ChatLLM Teams.
+- Observed locally by the developer: 258 passed locally and in Docker.
+- Output gained a yield_elasticity field, so the sample-output hash changed on purpose.
+- New baseline SHA256 (local and Docker match): F11341DFA8E151E696A5794B57134034BFEC142C9ABEB1B2CA79878FE3D2E4E5
+- Interpretation of "price elasticity of demand" is the AI's reading of an ambiguous brief and was not confirmed by the organizers.
