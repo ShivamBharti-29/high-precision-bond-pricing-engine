@@ -2,7 +2,7 @@
 **Candidate Name:** Shivam Kumar Bharti
 **Institution & Roll Identifier:** Vellore Institute of Technology, Andhra Pradesh (VIT-AP) | 23BCE7450
 **GitHub Repository Link:** https://github.com/ShivamBharti-29/high-precision-bond-pricing-engine
-**Target Commit Hash:** 2390da262a2537eadae9f685103111eb0022dbc3
+**Target Commit Hash:** 019d7b8d343e17147cea0b222c7581ef751e2c29
 
 ## 1. Problem Definition
 
@@ -35,4 +35,5 @@ Decimal over float: roughly an order of magnitude slower, bought for exact repro
 ## 8. AI Assistance Audit Log
 
 AI used: ChatLLM assisted with drafting code, tests, and documentation; I ran and reviewed the submitted artifacts locally and in Docker. Full running log: docs/AI_AUDIT_NOTES.md. Real incidents: (1) AI-drafted round-trip tests assumed a 1e-3 yield-recovery tolerance for prices quoted at the 10.0 yield cap; 4 failed. My diagnosis: prices rounded to 6 decimals can imply yields epsilon above the cap, which the solver must (and does) refuse, and deep-discount bonds price near 0.000028 where 6-decimal rounding amplifies into a ~0.0097 yield shift. Fix: replaced those assertions with a price-quantum round-trip invariant and a cap boundary test; suite green at 450. (2) pyproject.toml was never committed; a fresh-clone pip install failed. Fixed by committing it pinned to lockfile versions.
+
 
