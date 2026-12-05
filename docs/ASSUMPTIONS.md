@@ -47,3 +47,11 @@
 - The Docker base image is pinned by digest (python:3.12-slim@sha256:5b5fe805...15016). This digest is the multi-arch index digest, so it resolves to the right platform image on amd64 and arm64.
 - Python dependencies are installed from requirements.lock (exact versions).
 - apt and OS packages are not installed, so the base image is the only OS-level input.
+
+## ASSUMPTION-18 (amended): Yield solver algorithm
+- Supersedes the earlier "200 fixed bisection iterations" wording.
+- Safeguarded Newton: a bracket [lo, hi] is always kept, and any Newton step outside it is replaced by a bisection step.
+- At most 200 iterations. Stops when the step size is below 1e-38 (absolute).
+- Search range: lower bound -frequency + 1e-9, upper bound MAX_YIELD (10). A price outside that range raises "price is outside the solvable yield range".
+- Cash flows and year fractions are computed once per solve. The 50-digit calculation context is unchanged.
+- Boundary behavior is covered for zero-coupon bonds only (tests/test_solver_boundaries.py).
