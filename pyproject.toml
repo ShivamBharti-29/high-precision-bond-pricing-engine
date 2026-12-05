@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bond-engine"
+version = "1.0.0"
+description = "Deterministic high-precision bond pricing engine (Decimal, ACT/365F)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "hypothesis==6.170.28"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
